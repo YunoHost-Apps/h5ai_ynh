@@ -7,7 +7,7 @@ name = "h5ai"
 description.en = "Modern HTTP web server index for NGINX"
 description.fr = "Serveur moderne d'index pour NGINX"
 
-version = "0.30.0~ynh12"
+version = "0.30.0~ynh11"
 
 maintainers = ["alexAubin"]
 
@@ -19,11 +19,14 @@ admindoc = "https://larsjung.de/h5ai/"
 code = "https://github.com/lrsjng/h5ai"
 
 [integration]
-yunohost = ">= 11.2"
+yunohost = ">= 12.1.17"
+helpers_version = "2.1"
 architectures = "all"
 multi_instance = true
+
 ldap = false
 sso = false
+
 disk = "50M"
 ram.build = "50M"
 ram.runtime = "50M"
@@ -44,18 +47,22 @@ ram.runtime = "50M"
 
     [resources.sources]
 
-    [resources.sources.main]
-    url = "https://github.com/lrsjng/h5ai/archive/refs/tags/v0.30.0.tar.gz"
-    sha256 = "f1638557ec79e6fe6bd9303b1e9d8d0180a620dbf4811b6c194befa24769800c"
-    autoupdate.strategy = "latest_github_tag"
+        [resources.sources.main]
+        url = "https://github.com/lrsjng/h5ai/archive/refs/tags/v0.30.0.tar.gz"
+        sha256 = "f1638557ec79e6fe6bd9303b1e9d8d0180a620dbf4811b6c194befa24769800c"
 
     [resources.system_user]
     allow_sftp = true
 
     [resources.install_dir]
+    group = "www-data:r-x"
 
     [resources.permissions]
     main.url = "/"
 
     [resources.apt]
     packages = "php8.2-fpm, php8.2-gd, ffmpeg, imagemagick"
+
+    [resources.nodejs]
+    version = "10.15"
+    
